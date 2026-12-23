@@ -1,10 +1,11 @@
 (() => {
+  const FIXED_WHATSAPP_NUMBER = "918797140178";
+
   const hourInput = document.getElementById("slotHour");
   const minuteInput = document.getElementById("slotMinute");
   const dateInput = document.getElementById("slotDate");
   const vibeSelect = document.getElementById("slotVibe");
   const nameInput = document.getElementById("visitorName");
-  const phoneInput = document.getElementById("waPhone");
   const noteInput = document.getElementById("slotNote");
 
   const ampmButtons = Array.from(document.querySelectorAll(".ampm-btn"));
@@ -64,10 +65,6 @@
     });
   }
 
-  function sanitizePhone(raw) {
-    return raw.replace(/\D/g, "");
-  }
-
   function setAmPm(value) {
     currentAmPm = value === "am" ? "am" : "pm";
     ampmButtons.forEach((btn) => {
@@ -88,7 +85,6 @@
     const visitor = nameInput.value.trim();
     const note = noteInput.value.trim();
     const dateLabel = formatReadableDate(dateInput.value);
-    const phoneDigits = sanitizePhone(phoneInput.value);
 
     // Core requested WhatsApp message format
     const lines = [`hey please book "maar ankit gaar" for ${timeShort}`];
@@ -108,8 +104,7 @@
 
     const fullMessage = lines.join("\n");
     const encoded = encodeURIComponent(fullMessage);
-    const waBase = phoneDigits ? `https://wa.me/${phoneDigits}` : "https://wa.me/";
-    const waHref = `${waBase}?text=${encoded}`;
+    const waHref = `https://wa.me/${FIXED_WHATSAPP_NUMBER}?text=${encoded}`;
 
     messagePreview.textContent = fullMessage;
     heroPreviewText.textContent = `hey please book "maar ankit gaar" for ${timeShort}`;
@@ -185,7 +180,7 @@
     });
   });
 
-  [dateInput, vibeSelect, nameInput, phoneInput, noteInput].forEach((el) => {
+  [dateInput, vibeSelect, nameInput, noteInput].forEach((el) => {
     el.addEventListener("input", updateBookingUI);
     el.addEventListener("change", updateBookingUI);
   });
